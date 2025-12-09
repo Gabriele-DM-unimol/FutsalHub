@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane stylesheets="@/css/GreenTheme.css" xmlns="http://javafx.com/javafx/17.0.6"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.futsalhub.GUI.controller.GroupController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="app-header">
+            <Label text="⚽ FutsalHub" styleClass="app-title-label"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="20.0">
+            <Label text="Nuovo gruppo" styleClass="title-label" maxWidth="Infinity"/>
+            <TextField fx:id="groupNameField" promptText="Inserisci il nome del gruppo" styleClass="text-field"/>
+
+            <Button text="✅ Crea Gruppo" onAction="#handleCreateGroup" />
+            <Button text="Torna al menù principale" onAction="#TornaMenu" />
+            <Label fx:id="successLabel" text="" visible="false" styleClass="text-label"/>
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/17.0.6"
+            fx:controller="com.example.futsalhub.GUI.controller.MatchController"
+            stylesheets="@/css/GreenTheme.css">
+    <top>
+        <HBox spacing="10" styleClass="app-header" alignment="CENTER_LEFT">
+            <Label text="⚽ FutsalHub" styleClass="app-title-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblDataMatch" styleClass="app-title-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblGroupName" styleClass="app-title-label"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="10" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10" top="10" right="10" left="10"/>
+            </padding>
+
+            <ScrollPane fitToWidth="true" style="-fx-background-color:transparent;" BorderPane.alignment="CENTER">
+                <HBox fx:id="matchStatsContainer" spacing="30" alignment="TOP_CENTER">
+                    <padding>
+                        <Insets bottom="10" right="10" left="10"/>
+                    </padding>
+                    <!-- Le due VBox (squadra1, squadra2) verranno aggiunte da Java -->
+                </HBox>
+            </ScrollPane>
+            <HBox spacing="15" alignment="CENTER" maxHeight="40" maxWidth="Infinity">
+                <padding>
+                    <Insets bottom="10" right="10" left="10"/>
+                </padding>
+                <Button text="⬅ Torna alla partita" onAction="#tornaIndietroPartita" styleClass="button"
+                        maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </center>
+
+
+</BorderPane>

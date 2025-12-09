@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/17.0.6"
+            fx:controller="com.example.futsalhub.GUI.controller.StatisticsController"
+            stylesheets="@/css/GreenTheme.css">
+    <top>
+        <HBox spacing="10" styleClass="app-header" alignment="CENTER_LEFT">
+            <Label text="⚽ FutsalHub" styleClass="app-title-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblGroupName" styleClass="app-title-label"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox alignment="CENTER" spacing="20" maxWidth="Infinity">
+            <padding>
+                <Insets bottom="10" top="10" right="10" left="10"/>
+            </padding>
+
+            <VBox fx:id="statsBox" alignment="CENTER" spacing="20"/>
+
+            <HBox alignment="CENTER" maxWidth="Infinity">
+                <Button text="⬅ Torna al gruppo"
+                        onAction="#tornaIndietro"
+                        styleClass="button"
+                        minWidth="180"
+                        maxWidth="400"
+                        HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </center>
+
+
+</BorderPane>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane stylesheets="@/css/GreenTheme.css" xmlns="http://javafx.com/javafx/17.0.6"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.futsalhub.GUI.controller.GroupController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="app-header">
+            <Label text="⚽ FutsalHub" styleClass="app-title-label"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="20.0">
+            <Label fx:id="lblGroupName" styleClass="title-label" maxWidth="Infinity"/>
+            <Button text="Gestione Giocatori" onAction="#gestisciGiocatori" styleClass="button" />
+            <Button text="Gestione Partite" onAction="#gestisciPartite" styleClass="button"/>
+            <Button text="Visualizza statistiche" onAction="#visualizzaStatistiche" styleClass="button"/>
+            <Button text="Elimina gruppo" onAction="#eliminaGruppo" styleClass="button"/>
+            <Button text="Torna al Menù Principale" onAction="#TornaMenu" styleClass="button"/>
+        </VBox>
+    </center>
+
+</BorderPane>

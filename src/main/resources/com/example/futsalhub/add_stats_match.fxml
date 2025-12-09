@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/17.0.6"
+            fx:controller="com.example.futsalhub.GUI.controller.MatchController"
+            stylesheets="@/css/GreenTheme.css">
+    <top>
+        <HBox spacing="10" styleClass="app-header" alignment="CENTER_LEFT">
+            <Label text="⚽ FutsalHub" styleClass="app-title-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblDataMatch" styleClass="app-title-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblGroupName" styleClass="app-title-label"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox alignment="CENTER" spacing="20.0">
+            <HBox spacing="30" alignment="CENTER">
+                <VBox spacing="15" fx:id="team1StatsContainer" alignment="CENTER">
+                    <Label text="Squadra 1" styleClass="secundary-title-label" maxWidth="Infinity"/>
+                    <ScrollPane fitToWidth="true" style="-fx-background-color:transparent;" prefWidth="800" VBox.vgrow="ALWAYS">
+                    <FlowPane fx:id="team1StatsFlow" hgap="15" vgap="15" prefWrapLength="600" alignment="CENTER"/>
+                    </ScrollPane>
+                </VBox>
+                <VBox spacing="15" fx:id="team2StatsContainer" alignment="CENTER">
+                    <Label text="Squadra 2" styleClass="secundary-title-label" maxWidth="Infinity"/>
+                    <ScrollPane fitToWidth="true" style="-fx-background-color:transparent;" prefWidth="800" VBox.vgrow="ALWAYS">
+                    <FlowPane fx:id="team2StatsFlow" hgap="15" vgap="15" prefWrapLength="600" alignment="CENTER"/>
+                    </ScrollPane>
+                </VBox>
+            </HBox>
+            <HBox alignment="CENTER">
+                <Label text = "Note partita: " styleClass="subtitle-label" maxWidth="Infinity"/>
+                <TextField fx:id="matchNotesField" promptText="Inserisci note partita" />
+            </HBox>
+
+            <HBox spacing="40" alignment="BOTTOM_CENTER">
+            <Button text="✅ Salva Partita" onAction="#salvaPartita" styleClass="button"/>
+            <Button text="⬅ Indietro" onAction="#aggiungiPartita" styleClass="button"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/17.0.6"
+            fx:controller="com.example.futsalhub.GUI.controller.MatchController"
+            stylesheets="@/css/GreenTheme.css">
+
+    <top>
+        <HBox spacing="10" styleClass="app-header" alignment="CENTER_LEFT">
+            <Label text="⚽ FutsalHub" styleClass="app-title-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblGroupName" styleClass="app-title-label"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="15" alignment="CENTER">
+            <ScrollPane fx:id="scrollPane" stylesheets="@/css/GreenTheme.css" fitToWidth="true" fitToHeight="true"
+                        hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED">
+                <VBox fx:id="partiteBox" stylesheets="@/css/GreenTheme.css" alignment="CENTER" spacing="20.0">
+                    <padding>
+                        <Insets bottom="10" left="10" right="10" top="10"/>
+                    </padding>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

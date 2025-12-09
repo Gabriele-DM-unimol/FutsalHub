@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/17.0.6"
+            fx:controller="com.example.futsalhub.GUI.controller.MatchController"
+            stylesheets="@/css/GreenTheme.css">
+    <top>
+        <HBox spacing="10" styleClass="app-header" alignment="CENTER_LEFT">
+            <Label text="⚽ FutsalHub" styleClass="app-title-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblGroupName" styleClass="app-title-label"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="10">
+            <HBox spacing="40" alignment="CENTER">
+                <!-- Squadra 1 -->
+                <VBox alignment="TOP_CENTER" spacing="10">
+                    <Label text="Squadra 1" styleClass="secundary-title-label" maxWidth="Infinity"/>
+                    <VBox fx:id="team1Container" spacing="5"/>
+                </VBox>
+
+                <!-- Squadra 2 -->
+                <VBox alignment="TOP_CENTER" spacing="10">
+                    <Label text="Squadra 2" styleClass="secundary-title-label" maxWidth="Infinity"/>
+                    <VBox fx:id="team2Container" spacing="5"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="40" alignment="BOTTOM_CENTER">
+            <Button text="⬅ Torna alle partite" onAction="#tornaIndietroPartite" styleClass="button" maxWidth="Infinity"
+                    HBox.hgrow="ALWAYS"/>
+            <Button text="Aggiungi statistiche ⮕" onAction="#aggiungiStatistichePartita" styleClass="button" maxWidth="Infinity"
+                    HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
