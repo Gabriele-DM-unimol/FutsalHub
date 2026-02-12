@@ -24,6 +24,17 @@ public class StartController {
     }
 
     @FXML
+    private void handleLogout() {
+        UserSession.getInstance().setLoggedUser(null);
+        try {
+            sceneManager.showLoginScene();
+        } catch (Exception e) {
+            e.printStackTrace();
+
+        }
+    }
+
+    @FXML
     public void initialize() {
         loadGroups();
     }
