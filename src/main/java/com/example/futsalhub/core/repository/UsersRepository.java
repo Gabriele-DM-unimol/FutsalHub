@@ -2,6 +2,7 @@ package com.example.futsalhub.core.repository;
 
 import com.example.futsalhub.core.entity.User;
 import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.Filters;
 import org.bson.Document;
 import java.security.MessageDigest;
 import java.util.Base64;
@@ -14,32 +15,26 @@ public class UsersRepository {
         this.usersCollection = DbConfig.getInstance().getCollection("users");
     }
 
-    /**
-     * Crea un nuovo utente nel database.
-     */
     public void register(String username, String password) {
-        Document newUser = new Document("username", username)
-                .append("password", password); // TODO: In futuro qui metteremo la crittografia
-        usersCollection.insertOne(newUser);
+        String securePassword = hashPassword(password);
+
+        Document doc = new Document("username", username)
+                .append("password", securePassword);
+        usersCollection.insertOne(doc);
     }
 
-    /**
-     * Verifica le credenziali e restituisce l'oggetto User se corrette.
-     */
     public User login(String username, String password) {
-        // Cerchiamo un documento che abbia sia lo username che la password corrispondenti
-        Document query = new Document("username", username)
-                .append("password", password);
+        String securePassword = hashPassword(password);
 
-        Document result = usersCollection.find(query).first();
+        Document doc = usersCollection.find(Filters.and(
+                Filters.eq("username", username),
+                Filters.eq("password", securePassword)
+        )).first();
 
-        if (result != null) {
-            String id = result.getObjectId("_id").toHexString();
-            String foundUsername = result.getString("username");
-            return new User(id, foundUsername);
+        if (doc != null) {
+            return new User(doc.getObjectId("_id").toString(), doc.getString("username"));
         }
-
-        return null; // Credenziali sbagliate o utente inesistente
+        return null;
     }
 
     private String hashPassword(String password) {
