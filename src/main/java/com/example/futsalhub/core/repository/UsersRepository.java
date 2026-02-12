@@ -3,9 +3,8 @@ package com.example.futsalhub.core.repository;
 import com.example.futsalhub.core.entity.User;
 import com.mongodb.client.MongoCollection;
 import org.bson.Document;
-import org.bson.types.ObjectId;
-
-import static com.mongodb.client.model.Filters.eq;
+import java.security.MessageDigest;
+import java.util.Base64;
 
 public class UsersRepository {
     private final MongoCollection<Document> usersCollection;
@@ -41,5 +40,15 @@ public class UsersRepository {
         }
 
         return null; // Credenziali sbagliate o utente inesistente
+    }
+
+    private String hashPassword(String password) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hash = md.digest(password.getBytes());
+            return Base64.getEncoder().encodeToString(hash);
+        } catch (Exception e) {
+            throw new RuntimeException("Errore durante l'hashing", e);
+        }
     }
 }
