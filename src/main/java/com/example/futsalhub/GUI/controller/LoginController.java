@@ -31,7 +31,7 @@ public class LoginController {
         if (loggedUser != null) {
             UserSession.getInstance().setLoggedUser(loggedUser);
             try {
-                sceneManager.showStartScene();
+                sceneManager.showStartMenu();
             } catch (Exception e) {
                 e.printStackTrace();
             }
