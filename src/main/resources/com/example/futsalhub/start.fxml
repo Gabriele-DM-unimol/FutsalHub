@@ -24,8 +24,7 @@
                 </VBox>
             </ScrollPane>
             <VBox spacing="10" alignment="CENTER">
-                <Button text="Logout" onAction="#handleLogout"
-                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                <Button text="Logout" onAction="#handleLogout" styleClass="button-logout"/>
             </VBox>
         </VBox>
     </center>

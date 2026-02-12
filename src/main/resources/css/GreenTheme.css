@@ -227,5 +227,21 @@
     -fx-alignment: center;
 }
 
+.button-logout {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-cursor: default; /* Niente manina, rimane la freccia */
+}
 
+.button-logout:hover {
+    /* Un rosso un po' più scuro */
+    -fx-background-color: #c0392b;
+}
 
+.feedback-label {
+    -fx-font-size: 18pt;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+}

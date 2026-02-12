@@ -29,8 +29,7 @@
                 <Button text="Accedi" onAction="#handleLogin" styleClass="button"/>
                 <Button text="Registrati" onAction="#handleRegister" styleClass="button"/>
             </HBox>
-            <Label fx:id="feedbackLabel" text="" visible="false" wrapText="true"
-                   textAlignment="CENTER" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+            <Label fx:id="feedbackLabel" text="" visible="false" styleClass="feedback-label"/>
         </VBox>
     </center>
 
