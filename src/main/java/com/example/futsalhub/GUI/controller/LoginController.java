@@ -5,14 +5,15 @@ import com.example.futsalhub.core.entity.User;
 import com.example.futsalhub.core.entity.UserSession;
 import com.example.futsalhub.core.repository.UsersRepository;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert;
 
 public class LoginController {
 
     @FXML private TextField usernameField;
     @FXML private PasswordField passwordField;
+    @FXML private Label feedbackLabel;
 
     private SceneManager sceneManager;
     private final UsersRepository userRepo = new UsersRepository();
@@ -22,21 +23,30 @@ public class LoginController {
     }
 
     @FXML
+    private void showFeedback(String message, String color) {
+        feedbackLabel.setText(message);
+        feedbackLabel.setStyle("-fx-text-fill: " + color + ";");
+        feedbackLabel.setVisible(true);
+    }
+
+    @FXML
     public void handleLogin() {
         String user = usernameField.getText();
         String pass = passwordField.getText();
 
-        User loggedUser = userRepo.login(user, pass);
+        if (user.isEmpty() || pass.isEmpty()) {
+            showFeedback("⚠️ Inserisci tutti i dati!", "#e67e22");
+            return;
+        }
 
+        User loggedUser = userRepo.login(user, pass);
         if (loggedUser != null) {
             UserSession.getInstance().setLoggedUser(loggedUser);
             try {
                 sceneManager.showStartMenu();
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+            } catch (Exception e) { e.printStackTrace(); }
         } else {
-            showError("Credenziali errate!");
+            showFeedback("❌ Username o Password errati!", "#ff4444");
         }
     }
 
@@ -46,25 +56,11 @@ public class LoginController {
         String pass = passwordField.getText();
 
         if (user.isEmpty() || pass.isEmpty()) {
-            showError("Riempi tutti i campi!");
+            showFeedback("⚠️ Inserisci tutti i dati!", "#e67e22");
             return;
         }
 
         userRepo.register(user, pass);
-        showInfo("Registrazione effettuata!");
-    }
-
-    private void showError(String msg) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setHeaderText(null);
-        alert.setContentText(msg);
-        alert.show();
-    }
-
-    private void showInfo(String msg) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setHeaderText(null);
-        alert.setContentText(msg);
-        alert.show();
+        showFeedback("✅ Registrazione ok! Ora accedi.", "#00C853");
     }
 }

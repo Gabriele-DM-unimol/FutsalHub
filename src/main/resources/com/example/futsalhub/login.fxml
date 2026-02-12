@@ -18,7 +18,7 @@
                 <Insets bottom="20" top="20" right="20" left="20"/>
             </padding>
 
-            <Label text="Accesso" styleClass="title-label" maxWidth="Infinity"/>
+            <Label text="Login" styleClass="title-label" maxWidth="Infinity"/>
 
             <VBox spacing="10" alignment="CENTER" maxWidth="300">
                 <TextField fx:id="usernameField" promptText="Username" styleClass="text-field"/>
@@ -26,9 +26,11 @@
             </VBox>
 
             <HBox spacing="15" alignment="CENTER">
-                <Button text="Accedi" onAction="#handleLogin" styleClass="button" />
-                <Button text="Registrati" onAction="#handleRegister" styleClass="button" />
+                <Button text="Accedi" onAction="#handleLogin" styleClass="button"/>
+                <Button text="Registrati" onAction="#handleRegister" styleClass="button"/>
             </HBox>
+            <Label fx:id="feedbackLabel" text="" visible="false" wrapText="true"
+                   textAlignment="CENTER" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
         </VBox>
     </center>
 
