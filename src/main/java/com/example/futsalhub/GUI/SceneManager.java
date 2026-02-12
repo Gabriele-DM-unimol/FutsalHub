@@ -18,17 +18,25 @@ public class SceneManager {
         this.rootContainer = rootContainer;
     }
 
-    public void showStartMenu() throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/futsalhub/start.fxml"));
+    public void showLoginScene() throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/futsalhub/login.fxml"));
         Parent root = loader.load();
 
-        // Iniettiamo il SceneManager nel controller
-        StartController controller = loader.getController();
+        LoginController controller = loader.getController();
         controller.setSceneManager(this);
 
         rootContainer.getChildren().setAll(root);
     }
 
+    public void showStartMenu() throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/futsalhub/start.fxml"));
+        Parent root = loader.load();
+
+        StartController controller = loader.getController();
+        controller.setSceneManager(this);
+
+        rootContainer.getChildren().setAll(root);
+    }
 
     public void showGroupMenu(Group group) throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/futsalhub/group_menu.fxml"));
@@ -41,7 +49,6 @@ public class SceneManager {
         rootContainer.getChildren().setAll(root);
     }
 
-
     public void AddGroup() throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/futsalhub/add_group.fxml"));
         Parent root = loader.load();
@@ -49,7 +56,6 @@ public class SceneManager {
         controller.setSceneManager(this);
         rootContainer.getChildren().setAll(root);
     }
-
 
     public void showMatchManagement(Group group) throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/futsalhub/match_menu.fxml"));
@@ -67,7 +73,7 @@ public class SceneManager {
         Parent root = loader.load();
         PlayerController controller = loader.getController();
         controller.setSceneManager(this);
-        controller.setGroupAdd(group);  // Passa il gruppo al controller
+        controller.setGroupAdd(group);
         rootContainer.getChildren().setAll(root);
     }
 
@@ -78,7 +84,7 @@ public class SceneManager {
 
             PlayerController controller = loader.getController();
             controller.setSceneManager(this);
-            controller.setGroupShow(group);  // Passa il gruppo al controller
+            controller.setGroupShow(group);
 
             rootContainer.getChildren().setAll(root);
         } catch (Exception e) {
@@ -93,7 +99,7 @@ public class SceneManager {
 
             MatchController controller = loader.getController();
             controller.setSceneManager(this);
-            controller.setMatch(m, g);  // Passa la partita al controller
+            controller.setMatch(m, g);
 
             rootContainer.getChildren().setAll(root);
         } catch (Exception e) {
@@ -108,7 +114,7 @@ public class SceneManager {
 
             MatchController controller = loader.getController();
             controller.setSceneManager(this);
-            controller.setMatchStats(match, group);  // Passa la partita e il gruppo al controller
+            controller.setMatchStats(match, group);
 
             rootContainer.getChildren().setAll(root);
         } catch (Exception e) {
@@ -123,7 +129,7 @@ public class SceneManager {
 
             MatchController controller = loader.getController();
             controller.setSceneManager(this);
-            controller.setGroupAdd(group);  // Passa il gruppo al controller
+            controller.setGroupAdd(group);
 
             rootContainer.getChildren().setAll(root);
         } catch (Exception e) {
@@ -138,7 +144,7 @@ public class SceneManager {
 
             MatchController controller = loader.getController();
             controller.setSceneManager(this);
-            controller.setGroupAddStats(group, team1Selected, team2Selected);  // Passa il gruppo e le squadre al controller
+            controller.setGroupAddStats(group, team1Selected, team2Selected);
 
             rootContainer.getChildren().setAll(root);
         } catch (Exception e) {
@@ -153,7 +159,7 @@ public class SceneManager {
 
             StatisticsController controller = loader.getController();
             controller.setSceneManager(this);
-            controller.setGroupStatistics(group);  // Passa il gruppo al controller
+            controller.setGroupStatistics(group);
 
             rootContainer.getChildren().setAll(root);
         } catch (Exception e) {
