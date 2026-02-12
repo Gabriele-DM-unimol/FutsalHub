@@ -22,7 +22,11 @@ public class MainGUI extends Application {
         stage.show();
 
         SceneManager sceneManager = new SceneManager(rootContainer);
-        sceneManager.showStartMenu(); // mostra la prima schermata
+        try {
+            sceneManager.showLoginScene();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public static void main(String[] args) {
