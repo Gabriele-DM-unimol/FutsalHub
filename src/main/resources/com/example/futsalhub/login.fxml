@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane stylesheets="@/css/GreenTheme.css" xmlns="http://javafx.com/javafx/17.0.6"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.futsalhub.GUI.controller.LoginController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="app-header">
+            <Label text="⚽ FutsalHub" styleClass="app-title-label"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="20.0">
+            <padding>
+                <Insets bottom="20" top="20" right="20" left="20"/>
+            </padding>
+
+            <Label text="Accesso" styleClass="title-label" maxWidth="Infinity"/>
+
+            <VBox spacing="10" alignment="CENTER" maxWidth="300">
+                <TextField fx:id="usernameField" promptText="Username" styleClass="text-field"/>
+                <PasswordField fx:id="passwordField" promptText="Password" styleClass="text-field"/>
+            </VBox>
+
+            <HBox spacing="15" alignment="CENTER">
+                <Button text="Accedi" onAction="#handleLogin" styleClass="button" />
+                <Button text="Registrati" onAction="#handleRegister" styleClass="button" />
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>
