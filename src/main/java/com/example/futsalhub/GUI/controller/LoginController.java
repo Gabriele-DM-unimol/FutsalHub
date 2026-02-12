@@ -56,7 +56,7 @@ public class LoginController {
         String pass = passwordField.getText();
 
         if (user.isEmpty() || pass.isEmpty()) {
-            showFeedback("⚠️ Inserisci tutti i dati!", "#e67e22");
+            showFeedback("❌ Inserisci tutti i dati!", "#e67e22");
             return;
         }
 
