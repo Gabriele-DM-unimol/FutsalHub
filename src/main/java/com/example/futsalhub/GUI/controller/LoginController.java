@@ -11,9 +11,12 @@ import javafx.scene.control.TextField;
 
 public class LoginController {
 
-    @FXML private TextField usernameField;
-    @FXML private PasswordField passwordField;
-    @FXML private Label feedbackLabel;
+    @FXML
+    private TextField usernameField;
+    @FXML
+    private PasswordField passwordField;
+    @FXML
+    private Label feedbackLabel;
 
     private SceneManager sceneManager;
     private final UsersRepository userRepo = new UsersRepository();
@@ -44,7 +47,9 @@ public class LoginController {
             UserSession.getInstance().setLoggedUser(loggedUser);
             try {
                 sceneManager.showStartMenu();
-            } catch (Exception e) { e.printStackTrace(); }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         } else {
             showFeedback("❌ Username o Password errati!", "#ff4444");
         }

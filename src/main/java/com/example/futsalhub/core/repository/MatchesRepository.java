@@ -51,12 +51,12 @@ public class MatchesRepository {
         List<Match> allMatches = matchesCollection.find(new Document("groupId", this.groupId))
                 .map(doc -> {
                     ObjectId id = doc.getObjectId("_id");
-                    ArrayList<PlayerMatchStats> PlayersMatchStatsTeam1 = getPlayersMatchStatsFromDocument(doc, "team1");
-                    ArrayList<PlayerMatchStats> PlayersMatchStatsTeam2 = getPlayersMatchStatsFromDocument(doc, "team2");
-                    int Team1Score = doc.get("team1", Document.class).getInteger("score", 0);
-                    int Team2Score = doc.get("team2", Document.class).getInteger("score", 0);
-                    MatchTeam team1 = new MatchTeam(PlayersMatchStatsTeam1, Team1Score);
-                    MatchTeam team2 = new MatchTeam(PlayersMatchStatsTeam2, Team2Score);
+                    ArrayList<PlayerMatchStats> playersMatchStatsTeam1 = getPlayersMatchStatsFromDocument(doc, "team1");
+                    ArrayList<PlayerMatchStats> playersMatchStatsTeam2 = getPlayersMatchStatsFromDocument(doc, "team2");
+                    int team1Score = doc.get("team1", Document.class).getInteger("score", 0);
+                    int team2Score = doc.get("team2", Document.class).getInteger("score", 0);
+                    MatchTeam team1 = new MatchTeam(playersMatchStatsTeam1, team1Score);
+                    MatchTeam team2 = new MatchTeam(playersMatchStatsTeam2, team2Score);
                     Date date = doc.getDate("date");
                     String notes = doc.getString("notes");
                     return new Match(id, date, team1, team2, notes);
@@ -120,7 +120,9 @@ public class MatchesRepository {
         ObjectId playerId = stats.getPlayerId();
         MongoCollection<Document> playersCollection = DbConfig.getInstance().getCollection("players");
         Document giocatoreDoc = playersCollection.find(eq("_id", playerId)).first();
-        if (giocatoreDoc == null) return;
+        if (giocatoreDoc == null) {
+            return;
+        }
 
         double currentScore = giocatoreDoc.getDouble("score");
         List<String> roles = giocatoreDoc.getList("roles", String.class);

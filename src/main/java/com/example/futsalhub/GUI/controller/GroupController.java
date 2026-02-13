@@ -50,7 +50,7 @@ public class GroupController {
         // Passiamo sia il nome del gruppo che l'ID dell'utente
         repo.insertGroup(groupName, currentUserId);
 
-        successLabel.setText("✅ Gruppo "+ groupName + " creato con successo!");
+        successLabel.setText("✅ Gruppo " + groupName + " creato con successo!");
         successLabel.setStyle("-fx-text-fill: #00C853;");
         successLabel.setVisible(true);
 
@@ -58,7 +58,7 @@ public class GroupController {
     }
 
     @FXML
-    private void TornaMenu() {
+    private void tornaMenu() {
         try {
             // Torna al menu principale
             sceneManager.showStartMenu();

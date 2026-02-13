@@ -9,7 +9,6 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.*;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
@@ -79,7 +78,7 @@ public class PlayerController {
             }
             repo.insertPlayer(nome, score, new ArrayList<>(roles));
             //creo messaggio riuscita
-            successLabel.setText("✅ "+ nome+" aggiunto con successo!");
+            successLabel.setText("✅ " + nome + " aggiunto con successo!");
             successLabel.setStyle("-fx-text-fill: #00C853;");
             successLabel.setVisible(true);
             mostraCardAggiunta();
@@ -129,7 +128,7 @@ public class PlayerController {
         VBox.setMargin(nomeField, new Insets(10, 0, 0, 0));
         VBox.setMargin(scoreField, new Insets(10, 0, 0, 0));
         VBox.setMargin(rolesCheckboxContainer, new Insets(10, 0, 0, 0));
-        card.getChildren().addAll(nomeField,scoreField, rolesCheckboxContainer);
+        card.getChildren().addAll(nomeField, scoreField, rolesCheckboxContainer);
         return card;
     }
 

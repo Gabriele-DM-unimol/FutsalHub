@@ -482,7 +482,7 @@ public class MatchController {
 
     public void aggiungiStatistichePartita(ActionEvent actionEvent) {
         try {
-            sceneManager.addStatsMatch(group,team1Selected,team2Selected);
+            sceneManager.addStatsMatch(group, team1Selected, team2Selected);
         } catch (Exception e) {
             e.printStackTrace();
         }

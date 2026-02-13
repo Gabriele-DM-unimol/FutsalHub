@@ -16,7 +16,7 @@ public class Player {
     private int matchesPlayed;
     private ArrayList<String> roles;
 
-    public Player(String id, String name, double score, int goals, int saves, int assists, int hardFouls, int softFouls,int matchesPlayed, ArrayList<String> roles) {
+    public Player(String id, String name, double score, int goals, int saves, int assists, int hardFouls, int softFouls, int matchesPlayed, ArrayList<String> roles) {
         this.id = id;
         this.name = name;
         this.score = score;
@@ -70,7 +70,7 @@ public class Player {
     }
 
     public void updateScore(double updateScore, PlayersRepository repository) {
-        if (-updateScore > this.score|| updateScore+this.score > 100) {
+        if (-updateScore > this.score || updateScore + this.score > 100) {
             throw new IllegalArgumentException("Lo score deve essere tra 0 e 100.");
         }
         this.score += updateScore; // Aggiorna in memoria
@@ -101,7 +101,7 @@ public class Player {
         repository.updatePlayerAssists(this); // Aggiorna nel database
     }
 
-    public void updateHardFouls(int updateHardFouls,PlayersRepository repository) {
+    public void updateHardFouls(int updateHardFouls, PlayersRepository repository) {
         if (updateHardFouls < 0) {
             throw new IllegalArgumentException("Non puoi sottrarre falli duri.");
         }
