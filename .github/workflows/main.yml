@@ -1,0 +1,27 @@
+name: Java CI with Security Scan
+
+# Esegue la pipeline ogni volta che fai un push o una pull request su main
+on:
+  push:
+    branches: [ "main", "master", "static-analysis" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-and-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build with Maven (Checkstyle, SpotBugs e Snyk)
+        run: mvn verify
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}

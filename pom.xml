@@ -103,7 +103,7 @@
         <dependency>
             <groupId>com.github.almasb</groupId>
             <artifactId>fxgl</artifactId>
-            <version>17.3</version>
+            <version>25</version>
             <exclusions>
                 <exclusion>
                     <groupId>org.openjfx</groupId>
@@ -194,6 +194,27 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+            <plugin>
+                <groupId>io.snyk</groupId>
+                <artifactId>snyk-maven-plugin</artifactId>
+                <version>2.3.0</version>
+                <executions>
+                    <execution>
+                        <id>snyk-test</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>test</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <apiToken>${env.SNYK_TOKEN}</apiToken>
+                    <skip>${env.SNYK_TOKEN == null}</skip>
+                    <args>
+                        <arg>--severity-threshold=high</arg>
+                    </args>
+                </configuration>
             </plugin>
         </plugins>
     </build>
