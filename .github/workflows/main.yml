@@ -28,9 +28,9 @@ jobs:
 
       - name: Install Snyk
         run: npm install -g snyk
+      - uses: snyk/actions/setup@master
 
       - name: Snyk Scan
-        working-directory: FutsalHub
-        run: snyk test --file=pom.xml
+        run: snyk test --file=FutsalHub/pom.xml
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
