@@ -23,11 +23,9 @@ jobs:
       - name: Checkstyle e SpotBugs
         run: mvn compile spotbugs:check checkstyle:check --batch-mode
 
-      # Installiamo Snyk CLI manualmente per avere il controllo totale
       - name: Install Snyk CLI
         run: npm install -g snyk
 
-      # Eseguiamo la scansione forzando l'uso di Maven (senza wrapper)
       - name: Snyk Security Scan
         run: |
           rm -f mvnw mvnw.cmd
