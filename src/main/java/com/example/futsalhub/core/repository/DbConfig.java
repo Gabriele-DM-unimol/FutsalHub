@@ -25,8 +25,12 @@ public class DbConfig {
     // Costruttore privato per Singleton
     private DbConfig() {
         MONGO_LOGGER.setLevel(Level.SEVERE);
-        String connectionString = "mongodb+srv://App:aj73vvwGSesj7viQ@cluster0.ip91loh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+        String host = System.getenv("MONGO_HOST");
+        String user = System.getenv("MONGO_USER");
+        String pass = System.getenv("MONGO_PASS");
 
+        String connectionString = getString(host, user, pass);
+        //
         ServerApi serverApi = ServerApi.builder()
                 .version(ServerApiVersion.V1)
                 .build();
@@ -38,6 +42,18 @@ public class DbConfig {
 
         mongoClient = MongoClients.create(settings);
         database = mongoClient.getDatabase(DATABASE_NAME);
+    }
+
+    private static String getString(String host, String user, String pass) {
+        String connectionString;
+
+        if (host != null) {
+            connectionString = String.format("mongodb://%s:%s@%s:27017/%s?authSource=admin",
+                    user, pass, host, DATABASE_NAME);
+        } else {
+            connectionString = "mongodb+srv://App:aj73vvwGSesj7viQ@cluster0.ip91loh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+        }
+        return connectionString;
     }
 
     // Metodo per ottenere l'istanza Singleton
