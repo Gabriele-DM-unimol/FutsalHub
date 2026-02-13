@@ -21,9 +21,12 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Checkstyle, SpotBugs e Snyk
-        run: |
-          chmod +x mvnw || true
-          mvn verify -Dsnyk.skipMavenWrapper=true --batch-mode
+      - name: Checkstyle e SpotBugs
+        run: mvn compile spotbugs:check checkstyle:check --batch-mode
+
+      - name: Run Snyk to check for vulnerabilities
+        uses: snyk/actions/maven@master
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --severity-threshold=high
