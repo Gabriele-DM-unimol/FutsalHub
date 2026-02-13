@@ -2,9 +2,9 @@ name: Java CI (Checkstyle, SpotBugs and PMD)
 
 on:
   push:
-    branches: [ "Main","master", "authentication", "static-analysis" ]
+    branches: [- '**']
   pull_request:
-    branches: [ "Main", "master" ]
+    branches: [- '**']
 
 jobs:
   build-and-scan:
