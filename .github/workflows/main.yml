@@ -1,4 +1,4 @@
-name: Java CI (Checkstyle, SpotBugs e Snyk)
+name: Java CI (Checkstyle, SpotBugs and PMD)
 
 on:
   push:
