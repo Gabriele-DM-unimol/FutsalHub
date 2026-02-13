@@ -31,6 +31,7 @@ jobs:
       - name: Snyk Security Scan
         run: |
           rm -f mvnw mvnw.cmd
+          snyk auth ${{ secrets.SNYK_TOKEN }}
           snyk test --severity-threshold=high
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
