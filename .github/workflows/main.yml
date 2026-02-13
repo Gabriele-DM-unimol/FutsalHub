@@ -28,6 +28,6 @@ jobs:
         uses: snyk/actions/maven@master
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-          JAVA_HOME: ${{ env.JAVA_HOME }}
+          JAVA_HOME: /usr/lib/jvm/temurin-21-amd64
         with:
           args: --severity-threshold=high
