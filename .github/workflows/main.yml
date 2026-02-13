@@ -21,7 +21,12 @@ jobs:
           cache: maven
 
       - name: Checkstyle e SpotBugs
-        run: mvn compile spotbugs:check checkstyle:check --batch-mode
+        run: mvn compile checkstyle:check --batch-mode
 
-      - name: Install Snyk CLI
-        run: npm install -g snyk
+      - name: SpotBugs
+        run: mvn compile spotbugs:check --batch-mode
+
+      - name: Snyk
+        run: mvn compile snyk:test --batch-mode
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
