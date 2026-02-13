@@ -22,6 +22,8 @@ jobs:
           cache: maven
 
       - name: Checkstyle, SpotBugs e Snyk
-        run: mvn verify -Dsnyk.skipMavenWrapper=true --batch-mode
+        run: |
+          chmod +x mvnw || true
+          mvn verify -Dsnyk.skipMavenWrapper=true --batch-mode
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
