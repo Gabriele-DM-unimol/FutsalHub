@@ -1,4 +1,4 @@
-name: Java CI with Security Scan
+name: Java CI (Checkstyle, SpotBugs e Snyk)
 
 # Esegue la pipeline ogni volta che fai un push o una pull request su main
 on:
@@ -21,7 +21,7 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Build with Maven (Checkstyle, SpotBugs e Snyk)
-        run: mvn verify
+      - name: Checkstyle, SpotBugs e Snyk
+        run: mvn verify -Dsnyk.skipMavenWrapper=true --batch-mode
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
