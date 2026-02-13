@@ -39,4 +39,4 @@ networks:
     driver: bridge
 
 volumes:
-  mongo-data: # Definiamo il volume persistente
+  mongo-data:
