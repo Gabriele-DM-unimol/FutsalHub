@@ -24,10 +24,9 @@ jobs:
       - name: Checkstyle e SpotBugs
         run: mvn compile spotbugs:check checkstyle:check --batch-mode
 
-      - name: Snyc
-        uses: snyk/actions/maven@master
+      - name: Snyk
+        uses: snyk/actions/node@master
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-          JAVA_HOME: /usr/lib/jvm/temurin-21-amd64
         with:
           args: --severity-threshold=high
