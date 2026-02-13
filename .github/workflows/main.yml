@@ -26,10 +26,12 @@ jobs:
       - name: SpotBugs
         run: mvn compile spotbugs:check --batch-mode
 
-      - name: Snyk
-        uses: snyk/actions/maven@master
-        with:
-          args: --file FutsalHub/pom.xml
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-          JAVA_HOME: ${{ env.JAVA_HOME }}
+      - name: Install Snyk
+        run: npm install -g snyk
+
+      - name: Snyk Auth
+        run: snyk auth ${{ secrets.SNYK_TOKEN }}
+
+      - name: Snyk Scan
+        working-directory: FutsalHub
+        run: snyk test --file=pom.xml
