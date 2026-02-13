@@ -12,4 +12,4 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /app/target/FutsalHub-1.0.0.jar app.jar
 # 2. Comando di avvio che specifica la classe Main esplicitamente
-ENTRYPOINT ["java", "-cp", "app.jar", "com.example.futsalhub.GUI.MainGUI"]
+ENTRYPOINT ["java", "-cp", "app.jar", "com.example.futsalhub.GUI.AppLauncher"]
