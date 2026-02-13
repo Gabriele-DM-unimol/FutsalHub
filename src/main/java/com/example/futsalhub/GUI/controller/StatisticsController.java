@@ -3,10 +3,8 @@ package com.example.futsalhub.GUI.controller;
 import com.example.futsalhub.GUI.SceneManager;
 import com.example.futsalhub.core.entity.Group;
 import com.example.futsalhub.core.entity.Match;
-import com.example.futsalhub.core.entity.Player;
 import com.example.futsalhub.core.entity.PlayerMatchStats;
 import com.example.futsalhub.core.repository.MatchesRepository;
-import com.example.futsalhub.core.repository.PlayersRepository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -22,8 +20,6 @@ public class StatisticsController {
     private Group group;
     private SceneManager sceneManager;
     private List<Match> matches = new ArrayList<>();
-    private List<Player> players = new ArrayList<>();
-    private PlayersRepository playerRepo;
     private MatchesRepository matchesRepo;
     @FXML
     private Label lblGroupName;
@@ -36,10 +32,7 @@ public class StatisticsController {
 
     public void setGroupStatistics(Group group) {
         this.group = group;
-        playerRepo = new PlayersRepository(group.getId());
         matchesRepo = new MatchesRepository(group.getId());
-
-        players = playerRepo.getAllPlayer();
         matches = matchesRepo.getAllMatches();
         lblGroupName.setText("📊 " + group.getName());
         showStatistics();

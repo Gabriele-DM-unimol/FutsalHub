@@ -206,27 +206,19 @@
                 </executions>
             </plugin>
             <plugin>
-                <groupId>io.snyk</groupId>
-                <artifactId>snyk-maven-plugin</artifactId>
-                <version>2.3.0</version>
+                <groupId>org.owasp</groupId>
+                <artifactId>dependency-check-maven</artifactId>
+                <version>12.2.0</version>
+                <configuration>
+                    <failBuildOnCVSS>7</failBuildOnCVSS>
+                </configuration>
                 <executions>
                     <execution>
-                        <id>snyk-test</id>
-                        <phase>verify</phase>
                         <goals>
-                            <goal>test</goal>
+                            <goal>check</goal>
                         </goals>
                     </execution>
                 </executions>
-                <configuration>
-                    <!--suppress UnresolvedMavenProperty -->
-                    <apiToken>${env.SNYK_TOKEN}</apiToken>
-                    <!--suppress UnresolvedMavenProperty -->
-                    <skip>${env.SNYK_TOKEN == null}</skip>
-                    <args>
-                        <arg>--severity-threshold=high</arg>
-                    </args>
-                </configuration>
             </plugin>
         </plugins>
     </build>

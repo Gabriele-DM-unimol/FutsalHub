@@ -2,7 +2,6 @@ package com.example.futsalhub.core.repository;
 
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
-import com.mongodb.MongoException;
 import com.mongodb.ServerApi;
 import com.mongodb.ServerApiVersion;
 import com.mongodb.client.MongoClient;
@@ -39,14 +38,6 @@ public class DbConfig {
 
         mongoClient = MongoClients.create(settings);
         database = mongoClient.getDatabase(DATABASE_NAME);
-
-        // Ping per verificare la connessione
-        try {
-            String name = database.getName();
-            //System.out.println("Db:"+name+" You successfully connected to MongoDB!");
-        } catch (MongoException e) {
-            e.printStackTrace();
-        }
     }
 
     // Metodo per ottenere l'istanza Singleton

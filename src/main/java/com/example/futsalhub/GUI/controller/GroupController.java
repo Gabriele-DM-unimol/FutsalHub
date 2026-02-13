@@ -31,6 +31,7 @@ public class GroupController {
     @FXML
     private Label successLabel;
 
+    @SuppressWarnings("PMD.UnusedPrivateMethod")
     @FXML
     private void handleCreateGroup() {
         String groupName = groupNameField.getText().trim();
@@ -57,6 +58,7 @@ public class GroupController {
         groupNameField.clear();
     }
 
+    @SuppressWarnings("PMD.UnusedPrivateMethod")
     @FXML
     private void tornaMenu() {
         try {
@@ -67,6 +69,7 @@ public class GroupController {
         }
     }
 
+    @SuppressWarnings("PMD.UnusedPrivateMethod")
     @FXML
     private void gestisciGiocatori() {
         try {
@@ -76,6 +79,7 @@ public class GroupController {
         }
     }
 
+    @SuppressWarnings("PMD.UnusedPrivateMethod")
     @FXML
     private void gestisciPartite() {
         try {

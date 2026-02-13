@@ -145,6 +145,7 @@ public class PlayerController {
         mostraCardGiocatori();
     }
 
+    @SuppressWarnings("PMD.UnusedPrivateMethod")
     @FXML
     private void tornaIndietro() {
         try {
@@ -154,6 +155,7 @@ public class PlayerController {
         }
     }
 
+    @SuppressWarnings("PMD.UnusedPrivateMethod")
     @FXML
     private void tornaGiocatori() {
         try {

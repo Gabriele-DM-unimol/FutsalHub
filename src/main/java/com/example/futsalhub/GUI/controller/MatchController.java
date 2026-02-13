@@ -119,19 +119,6 @@ public class MatchController {
         }
     }
 
-    private void setupStatCards() {
-        team1StatsContainer.getChildren().clear();
-        team2StatsContainer.getChildren().clear();
-
-        for (Player p : team1Selected) {
-            team1StatsContainer.getChildren().add(creaAddCardStat(p));
-            System.out.println("Aggiungo card per il giocatore: " + p.getName());
-        }
-        for (Player p : team2Selected) {
-            team2StatsContainer.getChildren().add(creaAddCardStat(p));
-        }
-    }
-
     private VBox creaAddCardStat(Player p) {
         VBox card = new VBox(5);
         card.setPrefWidth(180);
@@ -158,6 +145,8 @@ public class MatchController {
         );
         return card;
     }
+
+    @SuppressWarnings("PMD.UnusedPrivateMethod")
     @FXML
     private void salvaPartita() {
         try {
@@ -437,6 +426,7 @@ public class MatchController {
         partiteBox.getChildren().add(back);
     }
 
+    @SuppressWarnings("PMD.UnusedPrivateMethod")
     @FXML
     private void tornaIndietro() {
         try {
@@ -446,6 +436,7 @@ public class MatchController {
         }
     }
 
+    @SuppressWarnings("PMD.UnusedPrivateMethod")
     @FXML
     private void tornaIndietroPartite() {
         try {
