@@ -26,11 +26,5 @@ jobs:
       - name: SpotBugs
         run: mvn compile spotbugs:check --batch-mode
 
-      - name: Install Snyk
-        run: npm install -g snyk
-      - uses: snyk/actions/setup@master
-
-      - name: Snyk Scan
-        run: snyk test --file=pom.xml
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      - name: PMD
+        run: mvn compile pmd:check --batch-mode
