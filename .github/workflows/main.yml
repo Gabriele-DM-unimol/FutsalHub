@@ -23,8 +23,13 @@ jobs:
       - name: Checkstyle e SpotBugs
         run: mvn compile spotbugs:check checkstyle:check --batch-mode
 
-      - name: Snyk
-        uses: snyk test --command="mvn" --severity-threshold=high
+      # Installiamo Snyk CLI manualmente per avere il controllo totale
+      - name: Install Snyk CLI
+        run: npm install -g snyk
+
+      # Eseguiamo la scansione forzando l'uso di Maven (senza wrapper)
+      - name: Snyk Security Scan
+        run: snyk test --command="mvn" --severity-threshold=high
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
           JAVA_HOME: ${{ env.JAVA_HOME }}
