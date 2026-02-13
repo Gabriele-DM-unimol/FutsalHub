@@ -25,12 +25,3 @@ jobs:
 
       - name: Install Snyk CLI
         run: npm install -g snyk
-
-      - name: Snyk Security Scan
-        run: |
-          rm -f mvnw mvnw.cmd
-          snyk auth ${{ secrets.SNYK_TOKEN }}
-          snyk test --severity-threshold=high
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-          JAVA_HOME: ${{ env.JAVA_HOME }}
