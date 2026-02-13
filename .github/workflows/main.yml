@@ -28,5 +28,8 @@ jobs:
 
       - name: Snyk
         uses: snyk/actions/maven@master
+        with:
+          args: --file FutsalHub/pom.xml
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+          JAVA_HOME: ${{ env.JAVA_HOME }}
