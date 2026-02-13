@@ -60,7 +60,7 @@ public class StartController {
         Button plus = new Button("➕ Nuovo gruppo");
         plus.setOnAction(evt -> {
             try {
-                sceneManager.AddGroup();
+                sceneManager.addGroup();
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }

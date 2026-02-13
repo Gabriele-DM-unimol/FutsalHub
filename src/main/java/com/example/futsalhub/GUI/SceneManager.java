@@ -49,7 +49,7 @@ public class SceneManager {
         rootContainer.getChildren().setAll(root);
     }
 
-    public void AddGroup() throws Exception {
+    public void addGroup() throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/futsalhub/add_group.fxml"));
         Parent root = loader.load();
         GroupController controller = loader.getController();

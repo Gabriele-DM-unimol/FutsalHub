@@ -17,7 +17,7 @@
             <Button text="Gestione Partite" onAction="#gestisciPartite" styleClass="button"/>
             <Button text="Visualizza statistiche" onAction="#visualizzaStatistiche" styleClass="button"/>
             <Button text="Elimina gruppo" onAction="#eliminaGruppo" styleClass="button"/>
-            <Button text="Torna al Menù Principale" onAction="#TornaMenu" styleClass="button"/>
+            <Button text="Torna al Menù Principale" onAction="#tornaMenu" styleClass="button"/>
         </VBox>
     </center>
 

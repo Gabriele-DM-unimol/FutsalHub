@@ -4,7 +4,7 @@ public class UserSession {
     private static UserSession instance;
     private User loggedUser;
 
-    private UserSession() {}
+    private UserSession( ) { }
 
     public static synchronized UserSession getInstance() {
         if (instance == null) {

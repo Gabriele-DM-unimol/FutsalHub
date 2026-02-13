@@ -18,7 +18,7 @@
             <TextField fx:id="groupNameField" promptText="Inserisci il nome del gruppo" styleClass="text-field"/>
 
             <Button text="✅ Crea Gruppo" onAction="#handleCreateGroup" />
-            <Button text="Torna al menù principale" onAction="#TornaMenu" />
+            <Button text="Torna al menù principale" onAction="#tornaMenu" />
             <Label fx:id="successLabel" text="" visible="false" styleClass="text-label"/>
         </VBox>
     </center>
