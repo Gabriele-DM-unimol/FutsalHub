@@ -1,11 +1,10 @@
 name: Java CI (Checkstyle, SpotBugs e Snyk)
 
-# Esegue la pipeline ogni volta che fai un push o una pull request su main
 on:
   push:
-    branches: [ "main", "master", "static-analysis" ]
+    branches: [ "Main","master", "authentication", "static-analysis" ]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: [ "Main", "master" ]
 
 jobs:
   build-and-scan:
@@ -25,7 +24,7 @@ jobs:
         run: mvn compile spotbugs:check checkstyle:check --batch-mode
 
       - name: Snyk
-        uses: snyk/actions/node@master
+        uses: snyk/actions/maven@master
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
