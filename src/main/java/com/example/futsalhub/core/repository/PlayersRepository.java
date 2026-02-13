@@ -20,7 +20,6 @@ public class PlayersRepository {
 
     public PlayersRepository(String groupId) {
         this.groupId = new ObjectId(groupId);
-        Document query = new Document("groupId", this.groupId);
         this.playersCollection = DbConfig.getInstance().getCollection("players");
     }
 

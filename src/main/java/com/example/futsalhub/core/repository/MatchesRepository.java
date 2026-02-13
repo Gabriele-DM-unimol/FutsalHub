@@ -18,7 +18,6 @@ public class MatchesRepository {
 
     public MatchesRepository(String groupId) {
         this.groupId = new ObjectId(groupId);
-        Document query = new Document("groupId", this.groupId);
         this.matchesCollection = DbConfig.getInstance().getCollection("matches");
     }
 

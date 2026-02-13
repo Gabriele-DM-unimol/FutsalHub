@@ -15,7 +15,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class DbConfig {
-
+    private static final Logger MONGO_LOGGER = Logger.getLogger("org.mongodb.driver");
     private static DbConfig instance;
     private MongoClient mongoClient;
     private MongoDatabase database;
@@ -25,7 +25,7 @@ public class DbConfig {
 
     // Costruttore privato per Singleton
     private DbConfig() {
-        Logger.getLogger("org.mongodb.driver").setLevel(Level.SEVERE);
+        MONGO_LOGGER.setLevel(Level.SEVERE);
         String connectionString = "mongodb+srv://App:aj73vvwGSesj7viQ@cluster0.ip91loh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
 
         ServerApi serverApi = ServerApi.builder()
