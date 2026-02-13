@@ -24,9 +24,10 @@ jobs:
       - name: Checkstyle e SpotBugs
         run: mvn compile spotbugs:check checkstyle:check --batch-mode
 
-      - name: Run Snyk to check for vulnerabilities
+      - name: Snyc
         uses: snyk/actions/maven@master
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+          JAVA_HOME: ${{ env.JAVA_HOME }}
         with:
           args: --severity-threshold=high
