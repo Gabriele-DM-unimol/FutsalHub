@@ -24,8 +24,7 @@ jobs:
         run: mvn compile spotbugs:check checkstyle:check --batch-mode
 
       - name: Snyk
-        uses: snyk/actions/maven@master
+        uses: snyk test --command="mvn" --severity-threshold=high
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        with:
-          args: --severity-threshold=high
+          JAVA_HOME: ${{ env.JAVA_HOME }}
