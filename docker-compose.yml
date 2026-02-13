@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  futsalhub-app:
+    build: .
+    container_name: futsalhub-app
+    depends_on:
+      futsalhub-db:
+        condition: service_healthy
+    environment:
+      - MONGO_HOST=futsalhub-db
+      - MONGO_USER=root
+      - MONGO_PASS=asdexam
+      - MONGO_DB_NAME=futsal_hub
+      - DISPLAY=host.docker.internal:0.0
+    networks:
+      - futsal-net
+
+  futsalhub-db:
+    image: mongo:latest
+    container_name: futsalhub-db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=asdexam
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - futsal-net
+
+networks:
+  futsal-net:
+    driver: bridge
+
+volumes:
+  mongo-data: # Definiamo il volume persistente
