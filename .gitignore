@@ -42,3 +42,6 @@ mongo-data/
 
 ### bat files ###
 *.bat
+
+### pptx files ###
+*.pptx
