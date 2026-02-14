@@ -25,6 +25,6 @@ RUN apt-get update && apt-get install -y \
 COPY fonts/ /usr/share/fonts/truetype/custom/
 RUN fc-cache -f -v
 
-COPY --from=build /app/target/FutsalHub-1.0.0.jar app.jar
+COPY --from=build /app/target/FutsalHub-1.2.0.jar app.jar
 
 ENTRYPOINT ["java", "-Dprism.order=sw", "-cp", "app.jar", "com.example.futsalhub.GUI.AppLauncher"]
