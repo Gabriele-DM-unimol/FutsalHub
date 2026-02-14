@@ -16,8 +16,8 @@ import java.util.logging.Logger;
 public class DbConfig {
     private static final Logger MONGO_LOGGER = Logger.getLogger("org.mongodb.driver");
     private static DbConfig instance;
-    private MongoClient mongoClient;
-    private MongoDatabase database;
+    private final MongoClient mongoClient;
+    private final MongoDatabase database;
 
     // Nome database costante
     private static final String DATABASE_NAME = "futsal_hub";
@@ -26,10 +26,8 @@ public class DbConfig {
     private DbConfig() {
         MONGO_LOGGER.setLevel(Level.SEVERE);
         String host = System.getenv("MONGO_HOST");
-        String user = System.getenv("MONGO_USER");
-        String pass = System.getenv("MONGO_PASS");
 
-        String connectionString = getString(host, user, pass);
+        String connectionString = getString(host);
         //
         ServerApi serverApi = ServerApi.builder()
                 .version(ServerApiVersion.V1)
@@ -44,7 +42,7 @@ public class DbConfig {
         database = mongoClient.getDatabase(DATABASE_NAME);
     }
 
-    private static String getString(String host, String user, String pass) {
+    private static String getString(String host) {
         if (host != null) {
             return String.format("mongodb://%s:27017", host);
         } else {
