@@ -45,15 +45,11 @@ public class DbConfig {
     }
 
     private static String getString(String host, String user, String pass) {
-        String connectionString;
-
         if (host != null) {
-            connectionString = String.format("mongodb://%s:%s@%s:27017/%s?authSource=admin",
-                    user, pass, host, DATABASE_NAME);
+            return String.format("mongodb://%s:27017", host);
         } else {
-            connectionString = "mongodb+srv://App:aj73vvwGSesj7viQ@cluster0.ip91loh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+            return "mongodb+srv://App:aj73vvwGSesj7viQ@cluster0.ip91loh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
         }
-        return connectionString;
     }
 
     // Metodo per ottenere l'istanza Singleton
