@@ -39,3 +39,6 @@ build/
 
 ### Mongo DB ###
 mongo-data/
+
+### bat files ###
+*.bat
