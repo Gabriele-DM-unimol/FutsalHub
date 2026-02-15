@@ -18,9 +18,9 @@
 
 ---
 
-## Nota sull'interfaccia grafica
+## 🖥️ Nota sull'interfaccia grafica
 
-🖥️ Docker non dispone di un server grafico integrato. Per visualizzare l'interfaccia JavaFX su Windows e macOS è necessario utilizzare un server X11 esterno, come XQuartz su macOS o VcXsrv su Windows. Su Linux, è possibile utilizzare il server X11 nativo.
+Docker non dispone di un server grafico integrato. Per visualizzare l'interfaccia JavaFX su Windows e macOS è necessario utilizzare un server X11 esterno, come XQuartz su macOS o VcXsrv su Windows. Su Linux, è possibile utilizzare il server X11 nativo.
 
 ---
 
