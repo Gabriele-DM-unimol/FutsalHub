@@ -45,3 +45,6 @@ mongo-data/
 
 ### pptx files ###
 *.pptx
+
+### Maven files ###
+dependency-reduced-pom.xml
